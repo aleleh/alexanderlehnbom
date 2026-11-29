@@ -1,70 +1,45 @@
-# Getting Started with Create React App
+# alexanderlehnbom.com
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Portfolio site of Alexander Lehnbom, support & automation manager. It sits on the screen of an old TV: a press-start title screen, a pixel trail runner on an endless mountain trail, a console-style main menu, and each section of the portfolio in its own window.
 
-## Available Scripts
+![The home screen: a pixel runner on a mountain trail inside a retro TV](docs/redesign/2-home.jpg)
 
-In the project directory, you can run:
+Live at [alexanderlehnbom.com](https://alexanderlehnbom.com).
 
-### `npm start`
+## Editing the content
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Every word a visitor reads is in [`src/profile.js`](src/profile.js): the headline, high scores, about, builds, side quest, experience, skills, education, projects and contact links. Builds, experience, skills, projects and the high scores hide themselves when their list is empty. The résumé is `public/resume.pdf`, and `RESUME_URL = null` hides the résumé buttons.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## How it's built
 
-### `npm test`
+A Create React App project, with plain CSS and no UI framework.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+| File | What it does |
+|---|---|
+| `src/components/Tube.js` | The TV: bezel, curved glass and scanlines. The page scrolls inside the screen. Number keys 1–8 change channel with a burst of static, and an on-screen display follows your scroll. |
+| `src/components/Boot.js` | The press-start title screen. Any key, click or tap starts it, and it starts by itself after 6 s. It shows once per browser session and never for reduced-motion users. |
+| `src/components/Scene.js` | The home screen side-scroller: three-layer parallax ridges and a two-frame pixel runner that jumps on click, tap or ↑ / W. |
+| `src/components/Work.js` | Everything below the home screen: main menu, high scores and the section windows. |
+| `src/components/PixelIcon.js` | Menu sprites, drawn as text grids (one character per pixel) and rendered to SVG. |
+| `src/components/PixelText.js` | Sets `&` and `%` in the text font, because the pixel font draws them as € and Z. |
+| `src/channels.js` | Which section is on which channel, and the order of the menu tiles. |
+| `src/index.css` | All styles. The fonts are Silkscreen for pixel headings and IBM Plex Mono for body text, both from Google Fonts. |
 
-### `npm run build`
+Every animation stops when the visitor's system asks for reduced motion.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Running it
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```sh
+npm ci
+npm start        # dev server on http://localhost:3000
+npm run build    # production build in build/
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Deploying
 
-### `npm run eject`
+GitHub Actions deploys to Firebase Hosting:
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+- Every pull request builds to a temporary preview channel, and a bot comments the preview link on the PR.
+- Merging to `master` deploys to the live site.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+There's nothing to deploy by hand.
