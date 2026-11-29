@@ -121,7 +121,7 @@ export const PROJECTS = [
 export const SKILLS = [
   { group: 'Automation & AI', items: ['n8n', 'Intercom Fin', 'Cursor', 'Codex', 'Agent tooling', 'API integrations'] },
   { group: 'Development', items: ['JavaScript', 'React', 'Node.js', 'three.js', 'HTML & CSS', 'REST APIs'] },
-  { group: 'Support & ops', items: ['Intercom', 'Zendesk', 'Onfido', 'Asana', 'Slack', 'Automated QA'] },
+  { group: 'Support & ops', items: ['Intercom', 'Zendesk', 'Onfido', 'Asana', 'Slack', 'PostHog', 'Automated QA'] },
 ];
 
 // Most recent first.
