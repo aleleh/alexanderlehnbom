@@ -73,6 +73,12 @@ export const BUILDS = [
     stack: ['n8n', 'Intercom', 'Slack'],
   },
   {
+    title: 'Real-time alerts for account managers',
+    detail:
+      'Alerts the account manager team the moment a high-value customer takes a key action, so they can follow up while it matters.',
+    stack: ['Automation', 'Real-time alerts'],
+  },
+  {
     title: 'Fewer failed ID checks',
     detail:
       'Extended the Onfido identity verification flow in code to accept more submission types, cutting tickets from failed verifications.',
