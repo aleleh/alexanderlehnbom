@@ -1284,7 +1284,10 @@ const Globe = ({ onHoverPlace, onPlaces, controlRef }) => {
       const forceZoom = e.ctrlKey || e.metaKey;
       if (!forceZoom) {
         if (e.deltaY > 0 && zoom >= 0.999 && !fly) return;
-        if (e.deltaY < 0 && window.scrollY > 0) return;
+        // The page scrolls inside the TV screen, not the window.
+        const scroller = mount.closest('.screen');
+        const scrolled = scroller ? scroller.scrollTop : window.scrollY;
+        if (e.deltaY < 0 && scrolled > 0) return;
       }
       e.preventDefault();
       zoomBy(THREE.MathUtils.clamp(1 + e.deltaY * 0.0012, 0.9, 1.12), e);
