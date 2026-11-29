@@ -16,10 +16,10 @@ export const RESUME_URL = '/resume.pdf';
 export const HERO = {
   role: 'Support & automation manager',
   pitch:
-    'I build the automation behind customer support at Shakepay: an AI agent wired into live systems, n8n workflows, automated QA and the internal tools ops runs on. The globe behind this is every run I’ve logged.',
+    'I build the automation behind customer support at Shakepay: an AI agent wired into live systems, n8n workflows, automated QA and the internal tools ops runs on.',
 };
 
-// Headline numbers, shown in a row right under the globe.
+// Headline numbers, shown as the high-score table.
 export const STATS = [
   { value: '20% → 50%', label: 'support conversations resolved by our AI agent, end to end' },
   { value: '< 1 min', label: 'live chat first response time, held across the team' },
@@ -33,7 +33,7 @@ export const ABOUT = {
   paragraphs: [
     'Hi, I’m Alex. My title says support manager, but most of my day is code and automation. I build the systems that let support scale without scaling headcount, and I’m the technical bridge to engineering when something breaks.',
     'Before Shakepay I did technical support for a SaaS company in Denmark, hospital hardware roll-outs for Alberta Health Services, and IT for high-security energy clients in Sweden.',
-    'Outside work I’m a trail runner and race 100 km and 100 mile mountain ultras. The globe at the top of this page is that training, and building it was the most fun I’ve had with code in a while.',
+    'Outside work I’m a trail runner and race 100 km and 100 mile mountain ultras, which is who that little pixel runner at the top is.',
   ],
   location: 'Cochrane, Alberta · working remotely',
   // e.g. 'Open to support automation and AI operations roles'. null hides it.
@@ -79,20 +79,20 @@ export const BUILDS = [
   },
 ];
 
-// The globe itself, written up as a side project.
+// This site, written up as a side project.
 export const FEATURED = {
-  title: 'This site: every run on one globe',
+  title: 'This site: a portfolio on an old TV',
   summary:
-    'A WebGL globe that turns every run I’ve logged on Strava into a heatmap you can spin, zoom and fly around, built with React and three.js and deployed on every merge.',
+    'A React site that lives on the screen of a retro TV set, with a press-start title screen, a console-style menu and a pixel trail runner you can make jump.',
   points: [
-    'A build-time Node.js pipeline pulls every run from the Strava API, so the secret never reaches the browser and visitors never hit Strava’s rate limits.',
-    'Privacy by design: the first and last 400 m of every route are cut off before anything is written to disk, so no trace points at home.',
-    'Routes are re-encoded as compact polylines, halving the download, then decoded once and reused for lines, heatmap and click targets.',
-    'The heatmap is accumulated on a float grid and blurred with a separable box blur in milliseconds instead of drawing 170,000 gradients.',
-    'Zoom in on a city and a sharper coastline is loaded on demand and drawn as a regional patch, so the globe stays crisp from orbit to street level.',
+    'The TV is pure CSS: bezel, curved glass, scanlines, flicker and channel static, with no images.',
+    'Every sprite is a hand-drawn text grid, one character per pixel, rendered to crisp SVG.',
+    'Sections are channels. Number keys flip between them, and an on-screen display follows your scroll with an IntersectionObserver.',
+    'The mountains are generated stepped ridge lines that loop seamlessly in a three-layer parallax.',
+    'Nothing gates the content: the title screen skips itself, and every animation stops for people who prefer reduced motion.',
     'GitHub Actions builds every pull request to a Firebase preview link and ships to production on merge.',
   ],
-  stack: ['React', 'three.js / WebGL', 'Node.js', 'Strava API', 'GitHub Actions', 'Firebase Hosting'],
+  stack: ['React', 'CSS', 'SVG', 'GitHub Actions', 'Firebase Hosting'],
   links: [{ label: 'source on GitHub', href: REPO }],
 };
 
