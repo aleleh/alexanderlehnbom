@@ -1,5 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { CHANNELS, channelById, pad } from '../channels';
+import { trackChannel } from '../analytics';
 
 const TVContext = createContext({ tune: () => {} });
 export const useTV = () => useContext(TVContext);
@@ -84,6 +85,13 @@ const Tube = ({ children }) => {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [tune]);
+
+  // Count which channels people actually stop on. The short wait skips
+  // sections that only flash past while scrolling or jumping channels.
+  useEffect(() => {
+    const t = setTimeout(() => trackChannel(current), 1000);
+    return () => clearTimeout(t);
+  }, [current]);
 
   useEffect(() => () => clearTimeout(osdTimer.current), []);
 
