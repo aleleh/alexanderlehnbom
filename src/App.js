@@ -4,6 +4,9 @@ import { FaStrava } from 'react-icons/fa';
 import { HiOutlineMail, HiOutlineLocationMarker, HiX, HiArrowDown } from 'react-icons/hi';
 import Globe from './components/Globe';
 import Work from './components/Work';
+import Tube from './components/Tube';
+import PixelText from './components/PixelText';
+import Boot, { alreadyBooted } from './components/Boot';
 import { EMAIL, HERO, LINKEDIN, RESUME_URL, STRAVA } from './profile';
 
 const MAILTO = `mailto:${EMAIL}?subject=${encodeURIComponent('hello from alexanderlehnbom.com')}`;
@@ -67,6 +70,8 @@ function App() {
   const [data, setData] = useState(null);
   const [listOpen, setListOpen] = useState(false);
   const [showHint, setShowHint] = useState(() => !hintSeen());
+  const [booted, setBooted] = useState(alreadyBooted);
+  const handleBooted = useCallback(() => setBooted(true), []);
   const globeRef = useRef(null);
 
   // Stable identity so the globe's scene effect is never torn down.
@@ -111,7 +116,7 @@ function App() {
   };
 
   return (
-    <>
+    <Tube>
     <div className="stage" id="top">
       <Globe onHoverPlace={handleHoverPlace} onPlaces={handlePlaces} controlRef={globeRef} />
 
@@ -145,15 +150,17 @@ function App() {
         </header>
 
         <section className="hero" aria-labelledby="hero-title">
-          <h1 id="hero-title">{HERO.role}</h1>
+          <h1 id="hero-title">
+            <PixelText>{HERO.role}</PixelText>
+          </h1>
           <p className="hero-pitch">{HERO.pitch}</p>
           <div className="hero-actions">
-            <a className="solid-button" href="#work">
-              see my work <HiArrowDown />
+            <a className="pixel-button pixel-button-hot" href="#work">
+              <span className="blink-caret" aria-hidden="true">▶</span> See my work <HiArrowDown />
             </a>
             {RESUME_URL && (
-              <a className="ghost-button" href={RESUME_URL} target="_blank" rel="noopener noreferrer">
-                résumé
+              <a className="pixel-button" href={RESUME_URL} target="_blank" rel="noopener noreferrer">
+                Résumé
               </a>
             )}
           </div>
@@ -165,7 +172,7 @@ function App() {
           )}
         </section>
 
-        {showHint && data && (
+        {showHint && data && booted && (
           <p className="hint" aria-hidden="true">
             <span className="hint-fine">drag to spin · click a glow to fly there</span>
             <span className="hint-coarse">swipe sideways to spin · tap a glow</span>
@@ -221,6 +228,8 @@ function App() {
         </aside>
       )}
 
+      {!booted && <Boot onDone={handleBooted} />}
+
       {place && (
         <div
           className="place-label"
@@ -235,7 +244,7 @@ function App() {
       )}
     </div>
     <Work />
-    </>
+    </Tube>
   );
 }
 
