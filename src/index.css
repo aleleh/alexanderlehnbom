@@ -90,7 +90,7 @@ button:focus-visible,
   overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: #6c6753 transparent;
-  /* Clips children (the globe canvas) to the rounded glass in Safari. */
+  /* Clips children to the rounded glass in Safari. */
   isolation: isolate;
 }
 
@@ -387,35 +387,241 @@ button:focus-visible,
   }
 }
 
-/* ── Stage (globe) ──────────────────────────────────────── */
+/* ── Stage: the side-scroller ───────────────────────────── */
 .stage {
   position: relative;
   width: 100%;
   height: 100%;
-  min-height: 30rem;
+  min-height: 32rem;
   overflow: hidden;
 }
 
-.stage::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 50% 50%, #101a28 0%, #05070c 68%);
-  z-index: 0;
-}
-
-.globe-canvas {
+.scene {
   position: absolute;
   inset: 0;
   z-index: 1;
-  /* Sideways drags and pinches belong to the globe; vertical swipes
-     still scroll the page. Globe.js switches this to none once
-     zoomed in, where every gesture should move the map. */
-  touch-action: pan-y;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  background: linear-gradient(to bottom, #070a1c 0%, #121a44 45%, #2b2a6b 72%, #6a3a6e 100%);
 }
 
-/* The overlay must not eat the drag gesture — only its actual
-   controls re-enable pointer events. */
+.scene-sky {
+  position: absolute;
+  inset: 0;
+}
+
+/* Pixel stars, drawn as box-shadows on one 2px dot. */
+.scene-stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 2px;
+  background: transparent;
+  box-shadow:
+    8vw 6vh #fff, 17vw 22vh #c9d3ff, 26vw 9vh #fff, 33vw 31vh #fff, 41vw 14vh #c9d3ff,
+    49vw 5vh #fff, 55vw 26vh #fff, 62vw 11vh #c9d3ff, 69vw 35vh #fff, 76vw 7vh #fff,
+    83vw 19vh #c9d3ff, 90vw 29vh #fff, 95vw 10vh #fff, 4vw 30vh #fff, 12vw 40vh #c9d3ff,
+    22vw 46vh #fff, 37vw 44vh #fff, 58vw 41vh #c9d3ff, 73vw 47vh #fff, 87vw 39vh #fff;
+  animation: twinkle 2.4s steps(1) infinite;
+}
+
+@keyframes twinkle {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.scene-moon {
+  position: absolute;
+  top: 12%;
+  right: 14%;
+  width: 56px;
+  height: 56px;
+  background: #f5ecc2;
+  box-shadow:
+    inset -12px -6px 0 #d9cc92,
+    0 0 0 8px rgba(245, 236, 194, 0.08),
+    0 0 0 16px rgba(245, 236, 194, 0.04);
+  clip-path: polygon(
+    25% 0, 75% 0, 75% 8%, 92% 8%, 92% 25%, 100% 25%, 100% 75%, 92% 75%, 92% 92%,
+    75% 92%, 75% 100%, 25% 100%, 25% 92%, 8% 92%, 8% 75%, 0 75%, 0 25%, 8% 25%, 8% 8%, 25% 8%
+  );
+}
+
+/* Parallax ridges: each SVG holds two copies of a tile and slides by half. */
+.scene-layer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 64px;
+  overflow: hidden;
+}
+
+.scene-layer svg {
+  display: block;
+  width: 200%;
+  height: 100%;
+  animation: scroll-x linear infinite;
+}
+
+.scene-far {
+  height: 46%;
+}
+
+.scene-far svg {
+  animation-duration: 90s;
+}
+
+.scene-mid {
+  height: 36%;
+}
+
+.scene-mid svg {
+  animation-duration: 45s;
+}
+
+.scene-near {
+  height: 24%;
+}
+
+.scene-near svg {
+  animation-duration: 20s;
+}
+
+@keyframes scroll-x {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* The trail: dirt with a stripe of pixel grass on top. */
+.scene-ground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 64px;
+  background:
+    linear-gradient(to bottom, #3fa34a 0 6px, #2b7a33 6px 10px, transparent 10px),
+    repeating-linear-gradient(to right, #6b4423 0 16px, #7a4f2a 16px 32px);
+  background-size: auto, 64px 100%;
+  animation: ground 0.6s linear infinite;
+}
+
+.scene-ground::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 22px;
+  height: 4px;
+  background: repeating-linear-gradient(to right, #4f321a 0 8px, transparent 8px 40px);
+}
+
+@keyframes ground {
+  to {
+    background-position: 0 0, -64px 0;
+  }
+}
+
+.runner {
+  position: absolute;
+  left: max(58%, 23rem);
+  bottom: 62px;
+  width: 72px;
+  height: 90px;
+}
+
+.runner-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(3px 0 0 rgba(0, 0, 0, 0.35));
+}
+
+.runner-a {
+  animation: frame-a 0.32s steps(1) infinite;
+}
+
+.runner-b {
+  animation: frame-b 0.32s steps(1) infinite;
+}
+
+@keyframes frame-a {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes frame-b {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.runner.jumping {
+  animation: jump 0.56s steps(8) 1;
+}
+
+@keyframes jump {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  25% {
+    transform: translateY(-70px);
+  }
+  50% {
+    transform: translateY(-96px);
+  }
+  75% {
+    transform: translateY(-70px);
+  }
+}
+
+.scene-hud {
+  position: absolute;
+  right: clamp(1.25rem, 4vw, 3rem);
+  bottom: 84px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.3rem;
+  font-family: var(--pixel);
+  font-size: 0.75rem;
+  color: #fff;
+  text-shadow: 2px 2px 0 #000;
+  pointer-events: none;
+}
+
+.scene-hint {
+  animation: blink 1.4s steps(1) infinite;
+}
+
+.hint-coarse {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .hint-fine,
+  .hide-coarse {
+    display: none;
+  }
+  .hint-coarse {
+    display: inline;
+  }
+}
+
+/* The overlay must not eat clicks on the scene. Only its controls
+   take pointer events. */
 .overlay {
   position: absolute;
   inset: 0;
@@ -476,7 +682,7 @@ button:focus-visible,
   color: #fff;
 }
 
-/* Dark controls that sit on the globe. */
+/* Dark controls that sit on the scene. */
 .ghost-button {
   background: rgba(5, 7, 12, 0.72);
   color: var(--ink);
@@ -510,6 +716,12 @@ button:focus-visible,
   text-transform: uppercase;
   letter-spacing: 0.04em;
   text-shadow: 2px 0 0 rgba(255, 0, 60, 0.55), -2px 0 0 rgba(0, 200, 255, 0.55);
+}
+
+.wordmark-1up {
+  color: #ffd23f;
+  text-shadow: none;
+  animation: blink 1s steps(1) infinite;
 }
 
 .bar-links {
@@ -584,197 +796,7 @@ button:focus-visible,
   pointer-events: auto;
 }
 
-/* ── Totals + hint ──────────────────────────────────────── */
-.totals {
-  margin: 1.5rem 0 0;
-  font-family: var(--pixel);
-  font-size: 0.8rem;
-  color: var(--muted);
-  text-transform: uppercase;
-  font-variant-numeric: tabular-nums;
-}
-
-.totals strong {
-  color: #7cff6b;
-  font-weight: 700;
-}
-
-.hint {
-  position: absolute;
-  left: 50%;
-  bottom: 2rem;
-  transform: translateX(-50%);
-  margin: 0;
-  font-family: var(--pixel);
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  color: var(--ink);
-  text-shadow: 2px 2px 0 #000;
-  white-space: nowrap;
-  animation: blink 1.4s steps(1) 1.2s infinite;
-}
-
-.hint-coarse {
-  display: none;
-}
-
-@media (pointer: coarse) {
-  .hint-fine,
-  .hide-coarse {
-    display: none;
-  }
-  .hint-coarse {
-    display: inline;
-  }
-}
-
-/* ── Place label + places list ──────────────────────────── */
-.place-label {
-  position: absolute;
-  z-index: 3;
-  transform: translate(-50%, calc(-100% - 14px));
-  pointer-events: none;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  padding: 0.45rem 0.7rem;
-  background: rgba(5, 7, 12, 0.9);
-  border: 2px solid var(--ink);
-  box-shadow: 3px 3px 0 #000;
-  white-space: nowrap;
-}
-
-.place-name {
-  font-family: var(--pixel);
-  font-size: 0.85rem;
-  text-transform: uppercase;
-}
-
-.place-stats {
-  font-size: 0.78rem;
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
-}
-
-.zoom-out {
-  position: absolute;
-  z-index: 3;
-  right: clamp(1.25rem, 4vw, 3rem);
-  bottom: 1.75rem;
-}
-
-.places-toggle {
-  position: absolute;
-  z-index: 3;
-  left: clamp(1.25rem, 4vw, 3rem);
-  bottom: 1.75rem;
-}
-
-.places-toggle[aria-expanded='true'] {
-  background: var(--accent);
-  border-color: #000;
-  color: #fff;
-}
-
-.places {
-  position: absolute;
-  z-index: 4;
-  left: clamp(1.25rem, 4vw, 3rem);
-  bottom: 4.6rem;
-  width: 300px;
-  max-height: min(60%, 520px);
-  display: flex;
-  flex-direction: column;
-  border: 2px solid var(--ink);
-  background: rgba(5, 7, 12, 0.94);
-  box-shadow: 5px 5px 0 #000;
-  overflow: hidden;
-}
-
-.places-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.5rem 0.6rem 0.5rem 0.8rem;
-  background: var(--ink);
-  color: #000;
-  font-family: var(--pixel);
-  font-size: 0.8rem;
-  text-transform: uppercase;
-}
-
-.places-close {
-  display: inline-flex;
-  border: 0;
-  background: transparent;
-  color: #000;
-  font-size: 1.1rem;
-  padding: 0.1rem;
-  cursor: pointer;
-}
-
-.places-scroll {
-  overflow-y: auto;
-  padding: 0 0.4rem 0.6rem;
-  overscroll-behavior: contain;
-}
-
-.places-group h2 {
-  margin: 0.8rem 0.6rem 0.3rem;
-  font-family: var(--pixel);
-  font-size: 0.72rem;
-  font-weight: 400;
-  text-transform: uppercase;
-  color: #7cff6b;
-}
-
-.places-group ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.places-group button {
-  position: relative;
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 1rem;
-  padding: 0.35rem 0.6rem 0.35rem 1.3rem;
-  border: 0;
-  background: transparent;
-  color: var(--ink);
-  font: inherit;
-  font-size: 0.85rem;
-  text-align: left;
-  cursor: pointer;
-}
-
-.places-group button:hover,
-.places-group button:focus-visible {
-  background: rgba(252, 76, 2, 0.2);
-  outline: none;
-}
-
-.places-group button:hover::before,
-.places-group button:focus-visible::before {
-  content: '▶';
-  position: absolute;
-  left: 0.35rem;
-  font-size: 0.65rem;
-  top: 0.55rem;
-  color: var(--accent);
-}
-
-.places-stats {
-  flex-shrink: 0;
-  font-size: 0.76rem;
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
-}
-
-/* ── Below the globe ────────────────────────────────────── */
+/* ── Below the hero ─────────────────────────────────────── */
 /* VHS interference behind the windows. */
 .work {
   position: relative;
@@ -1462,13 +1484,21 @@ button:focus-visible,
   }
   .screen-fx,
   .work,
-  .hint,
+  .scene *,
+  .scene-ground,
+  .scene-hint,
+  .runner-b,
   .continue,
   .boot-caret,
+  .runner,
+  .runner-a,
   .blink-caret,
   .tile .pixel-icon,
   .hero h1 {
     animation: none !important;
+  }
+  .runner-b {
+    opacity: 0;
   }
 }
 
@@ -1516,9 +1546,6 @@ button:focus-visible,
     padding: 1.1rem 1rem;
   }
 
-  .wordmark {
-    font-size: 0.85rem;
-  }
 
   .bar-links {
     gap: 0.6rem;
@@ -1530,10 +1557,6 @@ button:focus-visible,
 
   .hero-pitch {
     font-size: 0.85rem;
-  }
-
-  .hero .totals {
-    display: none;
   }
 
   .pixel-button {
@@ -1549,40 +1572,44 @@ button:focus-visible,
     padding: 0.4rem 0.55rem;
   }
 
-  /* An icon alone wouldn't say what these do. */
-  .zoom-out span,
-  .places-toggle span {
-    display: inline;
+  .runner {
+    left: auto;
+    right: 18%;
+    width: 56px;
+    height: 70px;
+    bottom: 46px;
   }
 
-  .zoom-out,
-  .places-toggle {
-    bottom: 1.1rem;
-    padding: 0.5rem 0.7rem;
+  .scene-ground {
+    height: 48px;
   }
 
-  .zoom-out {
-    right: 1rem;
+  .scene-layer {
+    bottom: 48px;
   }
 
-  .places-toggle {
+  .scene-hud {
+    right: auto;
     left: 1rem;
+    bottom: 0.9rem;
+    align-items: flex-start;
+    font-size: 0.65rem;
   }
 
-  .hint {
-    bottom: 4.2rem;
-    font-size: 0.7rem;
+  .wordmark {
+    white-space: nowrap;
+    font-size: 0.72rem;
   }
 
-  /* A bottom sheet on phones. */
-  .places {
-    left: 0;
-    right: 0;
-    bottom: 0;
-    width: auto;
-    max-height: 62%;
-    border-width: 2px 0 0;
-    box-shadow: none;
+  .wordmark-1up {
+    display: none;
+  }
+
+  .scene-moon {
+    top: auto;
+    bottom: 45%;
+    width: 40px;
+    height: 40px;
   }
 
   .menu-grid {

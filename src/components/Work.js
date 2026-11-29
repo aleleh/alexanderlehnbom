@@ -121,7 +121,7 @@ const HighScores = () => (
   </section>
 );
 
-// Everything below the globe: the part a recruiter actually reads.
+// Everything below the hero: the part a recruiter actually reads.
 const Work = () => {
   const { tune } = useTV();
   return (
@@ -195,7 +195,7 @@ const Work = () => {
               tune('top');
             }}
           >
-            ▶ Play it (back to the globe)
+            ▶ Play (back to the start)
           </a>
           {FEATURED.links.map((l) => (
             <a key={l.href} href={l.href} className="text-link" target="_blank" rel="noopener noreferrer">
