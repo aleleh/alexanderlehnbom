@@ -21,7 +21,7 @@ export const HERO = {
 
 // Headline numbers, shown as the high-score table.
 export const STATS = [
-  { value: '20% → 50%', label: 'support conversations resolved by our AI agent, end to end' },
+  { value: '20% → 60%', label: 'support conversations resolved by our AI agent, end to end' },
   { value: '< 1 min', label: 'live chat first response time, held across the team' },
   { value: '8 years', label: 'solving technical problems in fintech, SaaS, healthcare and energy' },
   { value: '100 mi', label: 'mountain ultras I race when I’m not at a keyboard' },
@@ -33,7 +33,7 @@ export const ABOUT = {
   paragraphs: [
     'Hi, I’m Alex. My title says support manager, but most of my day is code and automation. I build the systems that let support scale without scaling headcount, and I’m the technical bridge to engineering when something breaks.',
     'Before Shakepay I did technical support for a SaaS company in Denmark, hospital hardware roll-outs for Alberta Health Services, and IT for high-security energy clients in Sweden.',
-    'Outside work I’m a trail runner and race 100 km and 100 mile mountain ultras, which is who that little pixel runner at the top is.',
+    'Outside work I’m a trail runner and race 100 km and 100 mile mountain ultras.',
   ],
   location: 'Cochrane, Alberta · working remotely',
   // e.g. 'Open to support automation and AI operations roles'. null hides it.
@@ -45,7 +45,7 @@ export const BUILDS = [
   {
     title: 'AI support agent that acts, not just answers',
     detail:
-      'Rebuilt the Intercom Fin content architecture, intent routing and fallbacks, then connected the agent to backend services over API so it reads live account data and executes actions. Automated resolution went from 20% to 50%.',
+      'Rebuilt the Intercom Fin content architecture, intent routing and fallbacks, then connected the agent to backend services over API so it reads live account data and executes actions. Automated resolution went from 20% to 60%.',
     stack: ['Intercom Fin', 'REST APIs', 'Prompt design'],
   },
   {
@@ -61,9 +61,10 @@ export const BUILDS = [
     stack: ['Cursor', 'Slack', 'GitHub'],
   },
   {
-    title: 'FAQ drafting plugin',
-    detail: 'A Codex plugin that drafts help-centre content and answers customer questions for the ops team.',
-    stack: ['Codex', 'Help centre'],
+    title: 'Two-way Intercom ↔ GitHub knowledge sync',
+    detail:
+      'Keeps our bilingual English and French support knowledge in sync between Intercom and GitHub in both directions. AI agents and people can both edit content right in Intercom, and every change flows back to GitHub, which stays the single source of truth.',
+    stack: ['Intercom', 'GitHub', 'Automation'],
   },
   {
     title: 'Priority inbox monitor',
