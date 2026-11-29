@@ -73,6 +73,12 @@ export const BUILDS = [
     stack: ['n8n', 'Intercom', 'Slack'],
   },
   {
+    title: 'Real-time alerts for account managers',
+    detail:
+      'Real-time PostHog → Slack alerts that tell the account manager team the moment a high-value customer takes a key action, so they can follow up while it matters.',
+    stack: ['PostHog', 'Slack', 'Automation'],
+  },
+  {
     title: 'Fewer failed ID checks',
     detail:
       'Extended the Onfido identity verification flow in code to accept more submission types, cutting tickets from failed verifications.',
@@ -121,7 +127,7 @@ export const PROJECTS = [
 export const SKILLS = [
   { group: 'Automation & AI', items: ['n8n', 'Intercom Fin', 'Cursor', 'Codex', 'Agent tooling', 'API integrations'] },
   { group: 'Development', items: ['JavaScript', 'React', 'Node.js', 'three.js', 'HTML & CSS', 'REST APIs'] },
-  { group: 'Support & ops', items: ['Intercom', 'Zendesk', 'Onfido', 'Asana', 'Slack', 'Automated QA'] },
+  { group: 'Support & ops', items: ['Intercom', 'Zendesk', 'Onfido', 'Asana', 'Slack', 'PostHog', 'Automated QA'] },
 ];
 
 // Most recent first.
