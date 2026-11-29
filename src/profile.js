@@ -75,8 +75,8 @@ export const BUILDS = [
   {
     title: 'Real-time alerts for account managers',
     detail:
-      'Alerts the account manager team the moment a high-value customer takes a key action, so they can follow up while it matters.',
-    stack: ['Automation', 'Real-time alerts'],
+      'Real-time PostHog → Slack alerts that tell the account manager team the moment a high-value customer takes a key action, so they can follow up while it matters.',
+    stack: ['PostHog', 'Slack', 'Automation'],
   },
   {
     title: 'Fewer failed ID checks',
