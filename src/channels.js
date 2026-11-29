@@ -3,10 +3,10 @@ import { RESUME_URL } from './profile';
 // Every section of the page is a "channel" on the TV. The number keys
 // flip between them, and the on-screen display shows which one you're on.
 export const CHANNELS = [
-  { ch: 1, id: 'top', label: 'Globe' },
+  { ch: 1, id: 'top', label: 'Home' },
   { ch: 2, id: 'about', label: 'About', icon: 'person', color: 'orange' },
   { ch: 3, id: 'builds', label: 'Builds', icon: 'robot', color: 'ink' },
-  { ch: 4, id: 'side-quest', label: 'Side quest', icon: 'globe', color: 'blue' },
+  { ch: 4, id: 'side-quest', label: 'Side quest', icon: 'joystick', color: 'blue' },
   { ch: 5, id: 'experience', label: 'Experience', icon: 'briefcase', color: 'brown' },
   { ch: 6, id: 'skills', label: 'Skills', icon: 'star', color: 'gold' },
   { ch: 7, id: 'projects', label: 'Projects', icon: 'cartridge', color: 'green' },
